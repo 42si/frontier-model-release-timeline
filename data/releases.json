@@ -2,8 +2,8 @@
   "schemaVersion": 3,
   "title": "Frontier / Release rhythm",
   "startDate": "2023-01-01",
-  "endDate": "2026-10-19",
-  "verifiedOn": "2026-10-19",
+  "endDate": "2026-12-23",
+  "verifiedOn": "2026-12-23",
   "scope": "Selected public main-family named model launches from OpenAI, Anthropic, Google (PaLM 2 and Gemini), DeepSeek and Meta. Not a complete industry census or benchmark ranking; burst heights use Epoch AI's ECI for the matching released version.",
   "capability": {
     "index": "Epoch Capabilities Index (ECI)",
@@ -11,7 +11,7 @@
     "url": "https://epoch.ai/benchmarks/eci",
     "data": "https://epoch.ai/data/eci_scores.csv",
     "license": "CC BY 4.0",
-    "retrievedOn": "2026-10-19"
+    "retrievedOn": "2026-12-23"
   },
   "labs": [
     {
@@ -49,7 +49,7 @@
       "stage": "release",
       "capability": {
         "model": "LLaMA-65B",
-        "score": 110.23
+        "score": 100.72
       },
       "sources": [
         {
@@ -71,7 +71,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-4 (Mar 2023)",
-        "score": 125.88
+        "score": 122.76
       },
       "sources": [
         {
@@ -130,7 +130,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 2",
-        "score": 120.15
+        "score": 117.53
       },
       "sources": [
         {
@@ -147,7 +147,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 2-70B",
-        "score": 113.84
+        "score": 104.67
       },
       "sources": [
         {
@@ -169,7 +169,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Instant",
-        "score": 120.31
+        "score": 114.19
       },
       "sources": [
         {
@@ -187,7 +187,7 @@
       "stage": "preview",
       "capability": {
         "model": "GPT-4 Turbo (Nov 2023)",
-        "score": 126.46
+        "score": 124.98
       },
       "sources": [
         {
@@ -204,7 +204,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 2.1",
-        "score": 119.3
+        "score": 116.55
       },
       "sources": [
         {
@@ -221,7 +221,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek LLM 67B",
-        "score": 110.47
+        "score": null
       },
       "sources": [
         {
@@ -243,7 +243,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 1.0 Pro",
-        "score": 117.07
+        "score": 114.59
       },
       "sources": [
         {
@@ -289,7 +289,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3 Opus",
-        "score": 126.91
+        "score": 125.94
       },
       "sources": [
         {
@@ -307,7 +307,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3 Sonnet",
-        "score": 120.72
+        "score": 120.15
       },
       "sources": [
         {
@@ -325,7 +325,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3 Haiku",
-        "score": 118.39
+        "score": 118.2
       },
       "sources": [
         {
@@ -343,7 +343,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 3-70B",
-        "score": 122.94
+        "score": 121.63
       },
       "sources": [
         {
@@ -365,7 +365,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-V2 (MoE-236B, May 2024)",
-        "score": 124.78
+        "score": 120.65
       },
       "sources": [
         {
@@ -387,7 +387,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-4o (May 2024)",
-        "score": 129.05
+        "score": 128.58
       },
       "sources": [
         {
@@ -404,7 +404,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 1.5 Flash (May 2024)",
-        "score": 122.61
+        "score": 120.85
       },
       "sources": [
         {
@@ -440,7 +440,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3.5 Sonnet",
-        "score": 130
+        "score": 130.0
       },
       "sources": [
         {
@@ -458,7 +458,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-4o mini",
-        "score": 126.58
+        "score": 123.44
       },
       "sources": [
         {
@@ -476,7 +476,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 3.1-405B",
-        "score": 128.76
+        "score": 128.26
       },
       "sources": [
         {
@@ -516,7 +516,7 @@
       "stage": "preview",
       "capability": {
         "model": "o1-preview",
-        "score": 134.78
+        "score": 133.39
       },
       "sources": [
         {
@@ -533,7 +533,7 @@
       "stage": "release",
       "capability": {
         "model": "o1-mini",
-        "score": 135.82
+        "score": 135.2
       },
       "sources": [
         {
@@ -551,7 +551,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 3.2 90B",
-        "score": 125.51
+        "score": 123.37
       },
       "sources": [
         {
@@ -573,7 +573,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3.5 Sonnet (October 2024)",
-        "score": 133.53
+        "score": 133.12
       },
       "sources": [
         {
@@ -591,7 +591,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3.5 Haiku",
-        "score": 127.17
+        "score": 124.65
       },
       "sources": [
         {
@@ -631,7 +631,7 @@
       "stage": "release",
       "capability": {
         "model": "o1",
-        "score": 141.84
+        "score": 141.05
       },
       "sources": [
         {
@@ -649,7 +649,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 3.3 70B",
-        "score": 127.34
+        "score": 126.6
       },
       "sources": [
         {
@@ -671,7 +671,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 2.0 Flash (Dec 2024)",
-        "score": 134.69
+        "score": null
       },
       "sources": [
         {
@@ -689,7 +689,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-V3",
-        "score": 132.33
+        "score": 131.74
       },
       "sources": [
         {
@@ -711,7 +711,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-R1",
-        "score": 138.96
+        "score": 138.64
       },
       "sources": [
         {
@@ -733,7 +733,7 @@
       "stage": "release",
       "capability": {
         "model": "o3-mini",
-        "score": 140.33
+        "score": 140.42
       },
       "sources": [
         {
@@ -751,7 +751,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 2.0 Pro",
-        "score": 135.05
+        "score": 135.36
       },
       "sources": [
         {
@@ -783,7 +783,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude 3.7 Sonnet",
-        "score": 141.14
+        "score": 141.29
       },
       "sources": [
         {
@@ -800,7 +800,7 @@
       "stage": "preview",
       "capability": {
         "model": "GPT-4.5",
-        "score": 136.73
+        "score": 136.72
       },
       "sources": [
         {
@@ -817,7 +817,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-V3 (Mar 2025)",
-        "score": 135.93
+        "score": 135.39
       },
       "sources": [
         {
@@ -839,7 +839,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 2.5 Pro (Mar 2025)",
-        "score": 144.12
+        "score": 144.28
       },
       "sources": [
         {
@@ -857,7 +857,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 4 Maverick",
-        "score": 132.2
+        "score": 132.26
       },
       "sources": [
         {
@@ -879,7 +879,7 @@
       "stage": "release",
       "capability": {
         "model": "Llama 4 Scout",
-        "score": 129.65
+        "score": 128.24
       },
       "sources": [
         {
@@ -901,7 +901,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-4.1",
-        "score": 136.77
+        "score": 136.28
       },
       "sources": [
         {
@@ -919,7 +919,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-4.1 mini",
-        "score": 135
+        "score": 134.58
       },
       "sources": [
         {
@@ -937,7 +937,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-4.1 nano",
-        "score": 129.63
+        "score": 127.05
       },
       "sources": [
         {
@@ -955,7 +955,7 @@
       "stage": "release",
       "capability": {
         "model": "o3",
-        "score": 146.87
+        "score": 146.9
       },
       "sources": [
         {
@@ -973,7 +973,7 @@
       "stage": "release",
       "capability": {
         "model": "o4-mini",
-        "score": 145.6
+        "score": 145.06
       },
       "sources": [
         {
@@ -991,7 +991,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 2.5 Flash (Apr 2025)",
-        "score": 139.94
+        "score": 140.56
       },
       "sources": [
         {
@@ -1009,7 +1009,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 4",
-        "score": 142.65
+        "score": 143.17
       },
       "sources": [
         {
@@ -1027,7 +1027,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Sonnet 4",
-        "score": 141.67
+        "score": 142.02
       },
       "sources": [
         {
@@ -1045,7 +1045,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-R1 (May 2025)",
-        "score": 141.27
+        "score": 140.84
       },
       "sources": [
         {
@@ -1067,7 +1067,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 2.5 Flash-Lite (Jun 2025)",
-        "score": 133.95
+        "score": 133.07
       },
       "sources": [
         {
@@ -1085,7 +1085,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 4.1",
-        "score": 144.09
+        "score": 144.29
       },
       "sources": [
         {
@@ -1102,7 +1102,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5",
-        "score": 150
+        "score": 150.0
       },
       "sources": [
         {
@@ -1119,7 +1119,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5 mini",
-        "score": 145.43
+        "score": 145.85
       },
       "sources": [
         {
@@ -1137,7 +1137,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5 nano",
-        "score": 139.33
+        "score": 138.88
       },
       "sources": [
         {
@@ -1155,7 +1155,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-V3.1",
-        "score": 139.91
+        "score": 140.7
       },
       "sources": [
         {
@@ -1177,7 +1177,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Sonnet 4.5",
-        "score": 146.83
+        "score": 147.15
       },
       "sources": [
         {
@@ -1194,7 +1194,7 @@
       "stage": "preview",
       "capability": {
         "model": "DeepSeek-V3.2-Exp",
-        "score": 144.97
+        "score": 144.47
       },
       "sources": [
         {
@@ -1216,7 +1216,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Haiku 4.5",
-        "score": 142.4
+        "score": 141.92
       },
       "sources": [
         {
@@ -1234,7 +1234,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.1",
-        "score": 149.76
+        "score": 150.67
       },
       "sources": [
         {
@@ -1266,7 +1266,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 3 Pro",
-        "score": 152.9
+        "score": 152.67
       },
       "sources": [
         {
@@ -1288,7 +1288,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 4.5",
-        "score": 150.17
+        "score": 151.14
       },
       "sources": [
         {
@@ -1305,7 +1305,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek-V3.2",
-        "score": 146.11
+        "score": 145.95
       },
       "sources": [
         {
@@ -1331,7 +1331,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.2",
-        "score": 153.46
+        "score": 154.36
       },
       "sources": [
         {
@@ -1362,7 +1362,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 3 Flash",
-        "score": 151.8
+        "score": 152.17
       },
       "sources": [
         {
@@ -1380,7 +1380,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 4.6",
-        "score": 155.27
+        "score": 155.99
       },
       "sources": [
         {
@@ -1397,7 +1397,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Sonnet 4.6",
-        "score": 152.39
+        "score": 151.88
       },
       "sources": [
         {
@@ -1414,7 +1414,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 3.1 Pro",
-        "score": 154.67
+        "score": 155.75
       },
       "sources": [
         {
@@ -1449,7 +1449,7 @@
       "stage": "preview",
       "capability": {
         "model": "Gemini 3.1 Flash-Lite",
-        "score": 144.47
+        "score": 144.29
       },
       "sources": [
         {
@@ -1467,7 +1467,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.4",
-        "score": 156.72
+        "score": 157.68
       },
       "sources": [
         {
@@ -1484,7 +1484,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.4 Mini",
-        "score": 148.77
+        "score": 149.24
       },
       "sources": [
         {
@@ -1502,7 +1502,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.4 Nano",
-        "score": 146.12
+        "score": 146.59
       },
       "sources": [
         {
@@ -1520,7 +1520,7 @@
       "stage": "release",
       "capability": {
         "model": "Muse Spark",
-        "score": 152.13
+        "score": 151.88
       },
       "sources": [
         {
@@ -1542,7 +1542,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 4.7",
-        "score": 156.32
+        "score": 156.92
       },
       "sources": [
         {
@@ -1559,7 +1559,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.5",
-        "score": 158.95
+        "score": 160.15
       },
       "sources": [
         {
@@ -1577,7 +1577,7 @@
       "stage": "preview",
       "capability": {
         "model": "DeepSeek-V4-Pro",
-        "score": 149.19
+        "score": 149.95
       },
       "sources": [
         {
@@ -1599,7 +1599,7 @@
       "stage": "preview",
       "capability": {
         "model": "DeepSeek-V4-Flash",
-        "score": 146.05
+        "score": 146.7
       },
       "sources": [
         {
@@ -1621,7 +1621,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.5 Instant",
-        "score": 142.45
+        "score": null
       },
       "sources": [
         {
@@ -1639,7 +1639,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 3.5 Flash",
-        "score": 154.38
+        "score": 154.98
       },
       "sources": [
         {
@@ -1657,7 +1657,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 4.8",
-        "score": 158.26
+        "score": 159.58
       },
       "sources": [
         {
@@ -1674,7 +1674,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Fable 5",
-        "score": 162.13
+        "score": 163.64
       },
       "sources": [
         {
@@ -1692,7 +1692,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Sonnet 5",
-        "score": 156.36
+        "score": 156.73
       },
       "sources": [
         {
@@ -1709,7 +1709,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.6 Sol",
-        "score": 161.73
+        "score": 162.89
       },
       "sources": [
         {
@@ -1727,7 +1727,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.6 Terra",
-        "score": 159.43
+        "score": 160.52
       },
       "sources": [
         {
@@ -1745,7 +1745,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-5.6 Luna",
-        "score": 156.33
+        "score": 156.63
       },
       "sources": [
         {
@@ -1763,7 +1763,7 @@
       "stage": "release",
       "capability": {
         "model": "Muse Spark 1.1",
-        "score": 154
+        "score": 154.59
       },
       "sources": [
         {
@@ -1785,7 +1785,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 3.6 Flash",
-        "score": 154.24
+        "score": 154.85
       },
       "sources": [
         {
@@ -1803,7 +1803,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 3.5 Flash-Lite",
-        "score": 145.15
+        "score": 145.57
       },
       "sources": [
         {
@@ -1821,7 +1821,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 5",
-        "score": 162.6
+        "score": 164.25
       },
       "sources": [
         {
@@ -1838,7 +1838,7 @@
       "stage": "release",
       "capability": {
         "model": "Muse Spark 1.2",
-        "score": 154.9
+        "score": 154.68
       },
       "sources": [
         {
@@ -1870,7 +1870,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 3.7 Flash",
-        "score": 157.22
+        "score": 158.36
       },
       "sources": [
         {
@@ -1888,7 +1888,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek V4 Pro 0813",
-        "score": 155.29
+        "score": 155.68
       },
       "sources": [
         {
@@ -1910,7 +1910,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Fable 5.1",
-        "score": 164.65
+        "score": 166.24
       },
       "sources": [
         {
@@ -1928,7 +1928,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 3.8 Flash",
-        "score": 157.2
+        "score": 158.2
       },
       "sources": [
         {
@@ -1946,7 +1946,7 @@
       "stage": "release",
       "capability": {
         "model": "Muse Spark 1.3",
-        "score": 156.76
+        "score": 158.15
       },
       "sources": [
         {
@@ -1964,7 +1964,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-6 Astra",
-        "score": 166.41
+        "score": 169.43
       },
       "sources": [
         {
@@ -1986,7 +1986,7 @@
       "stage": "release",
       "capability": {
         "model": "DeepSeek V4.1 Flash",
-        "score": 155.57
+        "score": 156.68
       },
       "sources": [
         {
@@ -2008,7 +2008,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-6 Sol",
-        "score": 162.55
+        "score": 163.79
       },
       "sources": [
         {
@@ -2030,7 +2030,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-6 Luna",
-        "score": 156.31
+        "score": 156.81
       },
       "sources": [
         {
@@ -2052,7 +2052,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Opus 5.5",
-        "score": 166.82
+        "score": 168.29
       },
       "sources": [
         {
@@ -2069,7 +2069,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Sonnet 5.5",
-        "score": 164.45
+        "score": 165.92
       },
       "sources": [
         {
@@ -2086,7 +2086,7 @@
       "stage": "release",
       "capability": {
         "model": "GPT-6.1 Sol",
-        "score": 166.32
+        "score": 168.02
       },
       "sources": [
         {
@@ -2108,7 +2108,7 @@
       "stage": "release",
       "capability": {
         "model": "Claude Haiku 5.5",
-        "score": 158.98
+        "score": 160.05
       },
       "sources": [
         {
@@ -2124,13 +2124,17 @@
       "lab": "meta",
       "name": "Muse Wonder",
       "stage": "release",
+      "capability": {
+        "model": "Muse Wonder",
+        "score": 161.67
+      },
       "sources": [
         {
           "url": "https://research.meta.ai/blog/muse-wonder",
           "title": "Muse Wonder — official announcement / model card"
         }
       ],
-      "note": "Wonder publicly released through API and Muse Code. No matching ECI entry."
+      "note": "Wonder publicly released through API and Muse Code."
     },
     {
       "id": "meta-muse-wonder-full",
@@ -2154,7 +2158,7 @@
       "stage": "release",
       "capability": {
         "model": "Gemini 4 Argon",
-        "score": 164.56
+        "score": 166.49
       },
       "sources": [
         {
@@ -2174,6 +2178,10 @@
       "lab": "deepseek",
       "name": "DeepSeek V4.1 Flash-1017",
       "stage": "release",
+      "capability": {
+        "model": "DeepSeek V4.1 Flash 1017",
+        "score": 158.75
+      },
       "sources": [
         {
           "url": "https://api-docs.deepseek.com/news/news261017/",
@@ -2184,7 +2192,306 @@
           "title": "Official model card / repository"
         }
       ],
-      "note": "Explicit major post-training release using reinforcement learning with self-feedback and broad benchmark gains, plus new weights. Included despite dated suffix, like V3-0324/R1-0528; not the separate Search/Fetch product launch. No matching ECI entry; never reuse September V4.1 Flash score."
+      "note": "Explicit major post-training release using reinforcement learning with self-feedback and broad benchmark gains, plus new weights. Included despite dated suffix, like V3-0324/R1-0528; not the separate Search/Fetch product launch."
+    },
+    {
+      "id": "openai-gpt-6-1-terra",
+      "date": "2026-10-26",
+      "lab": "openai",
+      "name": "GPT-6.1 Terra",
+      "stage": "release",
+      "capability": {
+        "model": "GPT-6.1 Terra",
+        "score": 167.51
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+          "title": "GPT-6.1 Terra — official announcement"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "title": "ChatGPT release notes"
+        }
+      ],
+      "note": "Named fast tier, released in ChatGPT Work, Codex and the API the same day."
+    },
+    {
+      "id": "anthropic-claude-fable-5-2",
+      "date": "2026-11-09",
+      "lab": "anthropic",
+      "name": "Claude Fable 5.2",
+      "stage": "release",
+      "capability": {
+        "model": "Claude Fable 5.2",
+        "score": 172.11
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#november-9-2026",
+          "title": "Claude Platform release notes"
+        }
+      ],
+      "note": "Public Fable model counted; Claude Mythos 5.2, limited to verified organizations, is excluded."
+    },
+    {
+      "id": "meta-muse-ember",
+      "date": "2026-11-09",
+      "lab": "meta",
+      "name": "Muse Ember",
+      "stage": "release",
+      "capability": {
+        "model": "Muse Ember",
+        "score": 158.07
+      },
+      "sources": [
+        {
+          "url": "https://research.meta.ai/blog/muse-ember",
+          "title": "Muse Ember — official announcement"
+        }
+      ],
+      "note": "New separately named small general-purpose tier (muse-ember-1.0), public on Muse Code and the Meta Model API that day."
+    },
+    {
+      "id": "google-gemini-4-carbon",
+      "date": "2026-11-10",
+      "lab": "google",
+      "name": "Gemini 4 Carbon",
+      "stage": "release",
+      "capability": {
+        "model": "Gemini 4 Carbon",
+        "score": 169.62
+      },
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+          "title": "Gemini 4 Carbon is now available — official announcement"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "title": "Gemini API release notes — November 10 GA"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+          "title": "October 28 restricted introduction"
+        }
+      ],
+      "note": "First broad public release. The October 28 introduction gave access to Fairwind Program partners only and is not another event, following the Argon precedent."
+    },
+    {
+      "id": "google-gemini-4-hydrogen",
+      "date": "2026-11-12",
+      "lab": "google",
+      "name": "Gemini 4 Hydrogen",
+      "stage": "release",
+      "capability": {
+        "model": "Gemini 4 Hydrogen",
+        "score": 165.64
+      },
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+          "title": "Gemini 4 Hydrogen — official announcement"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "title": "Gemini API release notes — November 12 GA"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-astra",
+      "date": "2026-11-17",
+      "lab": "openai",
+      "name": "GPT-6.2 Astra",
+      "stage": "release",
+      "capability": {
+        "model": "GPT-6.2 Astra",
+        "score": 171.07
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "title": "GPT-6.2 Astra and Sol — official announcement"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "title": "ChatGPT release notes"
+        }
+      ],
+      "note": "The announcement offers it to all Plus, Pro, Enterprise and Edu users and in the API that day, so it counts as a release; the ChatGPT release notes call it a preview in the desktop apps."
+    },
+    {
+      "id": "openai-gpt-6-2-sol",
+      "date": "2026-11-17",
+      "lab": "openai",
+      "name": "GPT-6.2 Sol",
+      "stage": "release",
+      "capability": {
+        "model": "GPT-6.2 Sol",
+        "score": 169.37
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "title": "GPT-6.2 Astra and Sol — official announcement"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "title": "ChatGPT release notes"
+        }
+      ],
+      "note": "The announcement offers it to all Plus, Pro, Enterprise and Edu users and in the API that day, so it counts as a release; the ChatGPT release notes call it a preview in the desktop apps."
+    },
+    {
+      "id": "google-gemini-4-neon",
+      "date": "2026-11-18",
+      "lab": "google",
+      "name": "Gemini 4 Neon",
+      "stage": "release",
+      "capability": {
+        "model": "Gemini 4 Neon",
+        "score": 170.9
+      },
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "title": "Gemini 4 Neon — official announcement"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "title": "Gemini API release notes — November 18 GA"
+        }
+      ],
+      "note": "The cyber configuration for Fairwind Program defenders is not counted."
+    },
+    {
+      "id": "meta-muse-ember-1-1",
+      "date": "2026-12-08",
+      "lab": "meta",
+      "name": "Muse Ember 1.1",
+      "stage": "release",
+      "capability": {
+        "model": "Muse Ember 1.1",
+        "score": 160.23
+      },
+      "sources": [
+        {
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "title": "Muse Ember 1.1 — official announcement"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-3-astra",
+      "date": "2026-12-11",
+      "lab": "openai",
+      "name": "GPT-6.3 Astra",
+      "stage": "release",
+      "capability": {
+        "model": "GPT-6.3 Astra",
+        "score": 174.75
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "title": "GPT-6.3 Astra — official announcement"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "date": "2026-12-14",
+      "lab": "deepseek",
+      "name": "DeepSeek V4.1 Flash-1214",
+      "stage": "release",
+      "sources": [
+        {
+          "url": "https://api-docs.deepseek.com/news/news261214/",
+          "title": "DeepSeek V4.1 Flash-1214 — official release"
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "title": "Official model card / repository"
+        }
+      ],
+      "note": "Counted like V4.1 Flash-1017: its own release post, new weights, broad benchmark gains, and live on web, app and API. No matching ECI entry; earlier V4.1 Flash scores are not reused."
+    },
+    {
+      "id": "google-gemini-helium",
+      "date": "2026-12-18",
+      "lab": "google",
+      "name": "Gemini Helium",
+      "stage": "release",
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "title": "Gemini Helium — official announcement"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "title": "Gemini API release notes — December 18 GA"
+        }
+      ],
+      "note": "Successor to Gemini 4 Hydrogen, model code gemini-helium. No matching ECI entry."
+    },
+    {
+      "id": "meta-muse-glimmer-1-5",
+      "date": "2026-12-18",
+      "lab": "meta",
+      "name": "Muse Glimmer 1.5",
+      "stage": "release",
+      "capability": {
+        "model": "Muse Glimmer 1.5",
+        "score": 156.34
+      },
+      "sources": [
+        {
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "title": "Muse Glimmer 1.5 — official announcement"
+        },
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "title": "Official model card / repository"
+        }
+      ],
+      "note": "Public weights. The score is the full-precision row, not the separate INT4 row."
+    },
+    {
+      "id": "anthropic-claude-opus-5-6",
+      "date": "2026-12-21",
+      "lab": "anthropic",
+      "name": "Claude Opus 5.6",
+      "stage": "release",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "title": "Claude Opus 5.6 and Sonnet 5.6 — official announcement"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026",
+          "title": "Claude Platform release notes"
+        }
+      ],
+      "note": "No matching ECI entry."
+    },
+    {
+      "id": "anthropic-claude-sonnet-5-6",
+      "date": "2026-12-21",
+      "lab": "anthropic",
+      "name": "Claude Sonnet 5.6",
+      "stage": "release",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "title": "Claude Opus 5.6 and Sonnet 5.6 — official announcement"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026",
+          "title": "Claude Platform release notes"
+        }
+      ],
+      "note": "No matching ECI entry."
     }
   ]
 }
