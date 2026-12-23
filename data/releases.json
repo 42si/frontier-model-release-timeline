@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
-  "title": "Frontier / Release rhythm",
+  "title": "Event Horizon",
   "startDate": "2023-01-01",
   "endDate": "2026-12-23",
   "verifiedOn": "2026-12-23",
-  "scope": "Selected public main-family named model launches from OpenAI, Anthropic, Google (PaLM 2 and Gemini), DeepSeek and Meta. Not a complete industry census or benchmark ranking; burst heights use Epoch AI's ECI for the matching released version.",
+  "scope": "Selected public main-family named model launches from OpenAI, Anthropic, Google (PaLM 2 and Gemini), DeepSeek and Meta. Not a complete industry census or benchmark ranking; beam heights use Epoch AI's ECI for the matching released version.",
   "capability": {
     "index": "Epoch Capabilities Index (ECI)",
     "publisher": "Epoch AI",
@@ -17,27 +17,27 @@
     {
       "id": "openai",
       "name": "OpenAI",
-      "color": "#76D3B2"
+      "color": "#19D8B4"
     },
     {
       "id": "anthropic",
       "name": "Anthropic",
-      "color": "#FFB547"
+      "color": "#F07F2E"
     },
     {
       "id": "google",
       "name": "Google",
-      "color": "#9AA5FF"
+      "color": "#5B8BFF"
     },
     {
       "id": "deepseek",
       "name": "DeepSeek",
-      "color": "#D2823C"
+      "color": "#FFE14A"
     },
     {
       "id": "meta",
       "name": "Meta",
-      "color": "#DC50A0"
+      "color": "#F0249F"
     }
   ],
   "releases": [

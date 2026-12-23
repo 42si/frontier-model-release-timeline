@@ -1,5 +1,7 @@
 # Design and audio review — 2026-10-03
 
+> History: this review concerns an early edition of the fireworks film. Its renderer, scripts and scores were replaced on 2026-12-23; see [the score](audio.md) and [the methodology](methodology.md#visual-time) for the present film. The files it mentions remain in the Git history up to `aa80d37`.
+
 The user requested a fireworks-like redesign with original BGM and a review in Claude.app. The initial planning review was sent in a normal Claude conversation; subsequent artifact review used a dedicated **Claude Code** session for this public repository after the user expressed that preference. The app UI showed **Opus 5.5** and effort **超高**. No account settings, credentials or payment plans were changed.
 
 The initial review covered the existing public commit and the proposed direction. It led to a continuous calendar clock, bursts aligned to release dates, longer-lived readable names, a fixed music tempo, balanced mint/amber colors, and an 8.4-second conclusion. The reference X post had been inspected separately; the external reviewer did not view it and did not claim a visual match.

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}: {{models}} frontier AI models, {{span}}</title>
+<style>
+@font-face { font-family: Manrope; src: url(Manrope.ttf); font-weight: 200 800; font-display: swap; }
+:root { color-scheme: dark; --ground: #000; --ink: #edf1ff; --dim: #929bb3; --line: #1d2331; --ember: #ffc06a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.65 Manrope, system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+a { color: inherit; text-decoration-color: #58627c; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ember); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+video { display: block; width: 100%; background: #000; }
+.film { max-width: 1440px; margin: 0 auto; }
+h1 { margin: 40px 0 0; font-weight: 500; font-size: clamp(20px, 3.4vw, 34px); letter-spacing: .36em; text-transform: uppercase; }
+.lede { max-width: 62ch; margin: 20px 0 0; font-size: 19px; }
+.files { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 24px 0 0; padding: 0; list-style: none; color: var(--dim); }
+h2 { margin: 72px 0 20px; font-weight: 500; font-size: 22px; }
+p, dl { max-width: 68ch; }
+.dim, small, td p { color: var(--dim); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px 64px; align-items: start; }
+.labs { margin: 28px 0 0; padding: 0; list-style: none; columns: 2; }
+.labs span { color: var(--dim); }
+i { display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { color: var(--dim); font-weight: 500; font-size: 14px; }
+tbody th { font-weight: 500; white-space: nowrap; }
+.pace td, .pace thead th:not(:first-child) { text-align: right; }
+.pace td:last-child { color: var(--ember); }
+.ledger td:nth-child(-n+2), .ledger td:nth-child(4) { white-space: nowrap; }
+.ledger td { font-size: 15px; }
+td p { max-width: 60ch; margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; }
+dt { margin-top: 18px; font-weight: 600; }
+dd { margin: 2px 0 0; color: #c3cadd; }
+audio { width: 100%; margin-top: 8px; }
+footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+@media (max-width: 760px) {
+.pair { grid-template-columns: minmax(0, 1fr); }
+.ledger, .ledger tbody { display: block; }
+.ledger thead { display: none; }
+.ledger tr { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ledger td { padding: 0; border: 0; }
+.ledger td:nth-child(3), .ledger td:nth-child(5) { grid-column: 1 / -1; }
+.ledger td:nth-child(3) { grid-row: 2; font-size: 17px; font-weight: 500; }
+.ledger td:nth-child(3) p { font-weight: 400; }
+.ledger td:nth-child(4)::before { content: "ECI "; color: var(--dim); }
+}
+</style>
+</head>
+<body>
+<div class="film">
+<video controls playsinline preload="metadata" poster="poster-landscape.png">
+<source src="frontier-landscape.mp4" type="video/mp4">
+<track kind="captions" src="captions.vtt" srclang="en" label="English">
+</video>
+</div>
+<main>
+<h1>{{title}}</h1>
+<p class="lede">{{models}} frontier AI models from {{span}}, one second for every month. Each model is a beam of light that breaks out of the horizon on the day it was first available. As the pauses between them close, the horizon turns out to be a ring.</p>
+<ul class="files">
+<li><a href="frontier-landscape.mp4" download>Landscape film</a></li>
+<li><a href="frontier-portrait.mp4" download>Portrait film</a></li>
+<li><a href="soundtrack.m4a" download>Soundtrack</a></li>
+<li><a href="sources.csv" download>Sources (CSV)</a></li>
+<li><a href="releases.json" download>Dataset (JSON)</a></li>
+<li><a href="stats.json" download>Statistics (JSON)</a></li>
+</ul>
+
+<h2>The pace</h2>
+<div class="pair">
+<div>
+<table class="pace">
+<thead><tr><th>Year</th><th>Days</th><th>Models</th><th>Days per model</th></tr></thead>
+<tbody>
+{{years}}</tbody>
+</table>
+<ul class="labs">
+{{labs}}</ul>
+</div>
+<p class="dim">Days per model is the number of observed days divided by the number of selected models. It is a density: neither the average gap between two launches, nor the time it takes to build a model, nor a forecast.</p>
+</div>
+
+<h2>Reading the film</h2>
+<dl>
+<dt>The rim is the calendar</dt>
+<dd>The present is always at the top. The past turns away to the left at a constant speed, and one full lap is every calendar year in the film.</dd>
+<dt>A beam is a model</dt>
+<dd>Its colour is the lab. Its height is the model's score on the {{index}}; a bright point marks the exact score. {{scored}} of {{models}} models have one. The others dissolve upwards without a point, because their height means nothing yet.</dd>
+<dt>The glow is the pace</dt>
+<dd>Every release adds light around its date, so the rim runs from blue where releases were rare to gold where they crowd.</dd>
+<dt>The arcs are the pauses</dt>
+<dd>Below the rim, each arc spans the days between two neighbouring release dates. The large figure is the pace over the last 365 days.</dd>
+</dl>
+
+<h2>Hearing the film</h2>
+<div class="pair">
+<div>
+<p>The score is computed from the same dataset. A clock ticks once a second, one tick for each month, and never changes. Beside it runs a pulse at the year's own pace: as many beats to a second as there were models to a month. Every model is a single note, played on its lab's instrument, higher the higher it scores. A model without a score is a breath of pitched air.</p>
+<p class="dim">Synthesised from nothing but arithmetic: no samples, no recordings, no existing music.</p>
+</div>
+<audio controls preload="none" src="soundtrack.m4a"></audio>
+</div>
+
+<h2>Portrait film</h2>
+<video controls playsinline preload="none" poster="poster-portrait.png" style="max-width:360px">
+<source src="frontier-portrait.mp4" type="video/mp4">
+<track kind="captions" src="captions.vtt" srclang="en" label="English">
+</video>
+
+<h2>Every model and its source</h2>
+<p class="dim">{{scope}} The <a href="{{repository}}/blob/main/docs/methodology.md">methodology</a> explains what counts as one model, what is left out, and why.</p>
+<table class="ledger">
+<thead><tr><th>Date</th><th>Lab</th><th>Model</th><th>ECI</th><th>Official sources</th></tr></thead>
+<tbody>
+{{ledger}}</tbody>
+</table>
+
+<footer>
+<p>Capability scores: {{index}} by {{publisher}}, {{license}}, from the {{index-data}} of {{retrieved}}. The index combines many benchmarks and carries an uncertainty of several points for each model, so small differences are not a ranking.</p>
+<p>An independent work, not affiliated with or endorsed by {{publisher}} or any of the labs. Observed through {{end}}. <a href="{{repository}}">Source code</a> under the MIT licence; Manrope under the <a href="OFL.txt">SIL Open Font License</a>.</p>
+</footer>
+</main>
+</body>
+</html>

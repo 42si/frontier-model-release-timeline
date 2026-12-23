@@ -1,70 +1,83 @@
-[
-  {
-    "year": 2023,
-    "start": "2023-01-01",
-    "end": "2023-12-31",
-    "observedDays": 365,
-    "count": 12,
-    "partial": false,
-    "daysPerModel": 30.416666666666668,
-    "meanGapDays": 25.90909090909091,
-    "byLab": {
-      "openai": 2,
-      "anthropic": 5,
-      "google": 2,
-      "deepseek": 1,
-      "meta": 2
+{
+  "startDate": "2023-01-01",
+  "endDate": "2026-12-23",
+  "models": 131,
+  "scored": 110,
+  "labs": [
+    {
+      "lab": "openai",
+      "models": 38
+    },
+    {
+      "lab": "anthropic",
+      "models": 32
+    },
+    {
+      "lab": "google",
+      "models": 25
+    },
+    {
+      "lab": "deepseek",
+      "models": 18
+    },
+    {
+      "lab": "meta",
+      "models": 18
     }
-  },
-  {
-    "year": 2024,
-    "start": "2024-01-01",
-    "end": "2024-12-31",
-    "observedDays": 366,
-    "count": 24,
-    "partial": false,
-    "daysPerModel": 15.25,
-    "meanGapDays": 14,
-    "byLab": {
-      "openai": 5,
-      "anthropic": 6,
-      "google": 4,
-      "deepseek": 5,
-      "meta": 4
+  ],
+  "years": [
+    {
+      "year": 2023,
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "observedDays": 365,
+      "models": 12,
+      "partial": false,
+      "daysPerModel": 30.416666666666668
+    },
+    {
+      "year": 2024,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "observedDays": 366,
+      "models": 24,
+      "partial": false,
+      "daysPerModel": 15.25
+    },
+    {
+      "year": 2025,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "observedDays": 365,
+      "models": 36,
+      "partial": false,
+      "daysPerModel": 10.13888888888889
+    },
+    {
+      "year": 2026,
+      "start": "2026-01-01",
+      "end": "2026-12-23",
+      "observedDays": 357,
+      "models": 59,
+      "partial": true,
+      "daysPerModel": 6.0508474576271185
     }
-  },
-  {
-    "year": 2025,
-    "start": "2025-01-01",
-    "end": "2025-12-31",
-    "observedDays": 365,
-    "count": 36,
-    "partial": false,
-    "daysPerModel": 10.13888888888889,
-    "meanGapDays": 9.457142857142857,
-    "byLab": {
-      "openai": 14,
-      "anthropic": 7,
-      "google": 7,
-      "deepseek": 6,
-      "meta": 2
+  ],
+  "trailing": [
+    {
+      "days": 30,
+      "models": 7,
+      "daysPerModel": 4.285714285714286
+    },
+    {
+      "days": 90,
+      "models": 22,
+      "daysPerModel": 4.090909090909091
+    },
+    {
+      "days": 365,
+      "models": 59,
+      "daysPerModel": 6.186440677966102
     }
-  },
-  {
-    "year": 2026,
-    "start": "2026-01-01",
-    "end": "2026-10-19",
-    "observedDays": 292,
-    "count": 44,
-    "partial": true,
-    "daysPerModel": 6.636363636363637,
-    "meanGapDays": 5.906976744186046,
-    "byLab": {
-      "openai": 13,
-      "anthropic": 11,
-      "google": 8,
-      "deepseek": 5,
-      "meta": 7
-    }
-  }
-]
+  ]
+}
