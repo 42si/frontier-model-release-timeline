@@ -70,10 +70,10 @@ The master is set to −15 LUFS (EBU R 128) with true peaks held under −1.5 dB
 ```bash
 cargo run --release -- score --out output/score.wav   # the score alone
 cargo run --release -- verify                         # loudness and true peak of everything in preview/
-cargo test score                                      # composition, timing, climbing voices, loudness, the sudden stop
+cargo test score                                      # composition, timing, climbing voices, balance, loudness, the sudden stop
 ```
 
-The tests compare the composition for a small fixed dataset note by note, require identical samples however many threads share the work, hold the loudness within 0.1 LU of its target, and check that the music falls by more than 12 dB at the stop and ends in silence.
+The tests compare the composition for a small fixed dataset note by note, and the finished sound octave by octave, on both sides and in every part of the piece, to a tenth of a decibel. They require identical samples however many threads share the work, hold the loudness within 0.1 LU of its target, and check that the music falls by more than 12 dB at the stop and ends in silence.
 
 ## History
 

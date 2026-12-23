@@ -423,4 +423,43 @@ mod tests {
             (level(timeline.stop - 0.5, timeline.stop), level(timeline.stop + 0.1, timeline.stop + 0.6), level(timeline.duration - 0.05, timeline.duration));
         assert!(before - after > 12.0 && end < -70.0, "{before:.1} dB, {after:.1} dB, {end:.1} dB");
     }
+
+    /// What the sheet cannot tell is whether everybody plays: the level of every octave on both sides, in decibels.
+    #[test]
+    fn balance() {
+        let data = fixture();
+        let timeline = Timeline::new(&data);
+        let track = soundtrack(&data, &timeline).unwrap();
+        let level = |samples: &[f32], hz: f64| {
+            let mut octave = instruments::Filter::default();
+            let power: f64 = samples.iter().map(|s| octave.next(f64::from(*s), hz, 1.4).1.powi(2)).sum();
+            10.0 * (power / samples.len() as f64).log10()
+        };
+        let octaves = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+        let parts = [0.0, timeline.start, timeline.start + YEAR, timeline.stop, timeline.ending.closing[0], timeline.ending.title, timeline.duration];
+        let mut table = format!("seconds      {}\n", octaves.map(|hz| format!("{hz:>6}")).concat());
+        for part in parts.windows(2) {
+            let [from, to] = [part[0], part[1]].map(|seconds| (seconds * RATE as f64) as usize);
+            for (name, side) in ["left", "right"].into_iter().zip(&track) {
+                let levels = octaves.map(|hz| format!("{:6.1}", level(&side[from..to], f64::from(hz))));
+                table += &format!("{:>2.0}-{:<4.0}{name:<6}{}\n", part[0], part[1], levels.concat());
+            }
+        }
+        expect![[r#"
+            seconds          31    62   125   250   500  1000  2000  4000  8000 16000
+             0-4   left   -44.6 -37.2 -32.2 -31.5 -35.4 -39.2 -43.8 -50.5 -57.6 -67.3
+             0-4   right  -44.5 -37.0 -32.2 -31.9 -35.8 -40.3 -43.9 -50.1 -57.3 -67.0
+             4-16  left   -28.8 -21.5 -21.2 -22.3 -25.5 -30.4 -36.2 -42.6 -49.6 -59.2
+             4-16  right  -28.8 -21.5 -21.1 -21.9 -25.4 -30.6 -36.1 -42.3 -49.3 -58.9
+            16-22  left   -25.8 -20.7 -18.8 -18.2 -18.8 -21.9 -26.2 -30.4 -36.4 -46.8
+            16-22  right  -25.6 -20.6 -18.5 -18.0 -19.2 -22.1 -26.5 -30.5 -36.6 -47.0
+            22-28  left   -39.0 -31.3 -29.1 -23.6 -25.4 -29.3 -35.0 -41.8 -48.7 -58.3
+            22-28  right  -40.9 -33.2 -30.9 -25.4 -26.2 -30.0 -35.8 -42.4 -49.2 -58.9
+            28-34  left   -23.9 -20.5 -24.7 -25.3 -27.0 -30.6 -33.9 -39.3 -46.6 -56.6
+            28-34  right  -23.9 -20.5 -24.7 -25.5 -27.0 -30.9 -33.9 -39.4 -46.7 -56.7
+            34-40  left   -26.4 -27.9 -26.3 -25.0 -26.0 -29.6 -34.9 -41.7 -48.8 -58.5
+            34-40  right  -26.3 -27.2 -25.0 -24.3 -25.8 -29.8 -35.4 -42.1 -49.1 -58.7
+        "#]]
+        .assert_eq(&table);
+    }
 }
