@@ -1,119 +1,86 @@
-# Long Exposure / 007
+# Event Horizon / 008
 
-An original procedural melodic-house score for the 60-second film: 128 BPM, 4/4, B♭ major. Mathematical oscillators and seeded, filtered noise in [src/audio.mjs](../src/audio.mjs) create every tone. No recordings, third-party samples, borrowed music, external generation services or paid APIs are used. Code, composition and generated sound are [MIT](../LICENSE); the separately bundled Manrope font is OFL.
+An original score for the 72-second film: 120 BPM, 4/4, from D minor to a D major 6/9 chord. [src/score/](../src/score/) composes and synthesizes it from the same dataset and the same clock as the picture. There are no recordings, samples, borrowed music, external generation services or paid APIs; oscillators, decaying sines and filtered noise make every sound. Code, composition and generated sound are [MIT](../LICENSE).
 
-The score is designed and checked without listening. Measurements and spectrograms establish levels, timing and spectral balance; subjective musical quality needs human listening.
+The score was designed and checked without listening. Measurements establish levels, timing and spectral balance; how it feels needs human ears.
 
-## Shape
+## Idea
 
-007 replaces 006 because 006's final drop jumped about 11 LU above the bar before it (bar 26 → 27 on the published master) and the film ended loud. 007 keeps one level from the groove to the reveal: the music rises in a slow arc across the calendar, the reveal is a change of colour (the theme enters) rather than of loudness, and the closing bars only fall.
+The picture shows releases crowding together. The score lets the listener count it: a clock that never changes, beside a pulse that does.
 
-`musicArc` sets the music's level as one ramp in dB before mastering: −6 at the start, −2.5 at the calendar, −1.5 at the lift, 0 at the groove, +1 at the build, −0.5 at the reveal, −1 for the closing bars and −2.5 for the final chord. Every change is a ramp across bars. The arrangement adds and removes layers on top of it.
+| In the data | In the score |
+| --- | --- |
+| One month | One second: one tick of a small, dry clock, always equally loud |
+| The mean pace of a year, in models a month | The pulse: as many notes a second, rounded to a whole number. For 2023–2026 that is 1, 2, 3 and 5 |
+| One model | One note, struck with its beam |
+| Its lab | The instrument |
+| Its capability score | The height of the note, an octave for every 20 points, moved to the nearest tone of the chord. A new best is played at full force; other models are softer the further they lie behind the best one |
+| No score yet | A breath of pitched air instead of an instrument |
+| Several models on one day | A strummed chord, 62.5 ms from note to note, like their beams |
 
-## Arrangement
+The pulse also has as many notes as it has beats: a root, then root and fifth, a triad, a ninth chord. From the triad on, an echo two octaves higher answers between the beats. Two neighbouring models with different scores never share a note, so the line always moves with the scores.
 
-The default film is exactly **32 bars / 60.000 seconds / 1800 frames at 30 fps**.
+| Lab | Instrument | Place |
+| --- | --- | --- |
+| OpenAI | Felt piano: slightly stretched partials with a fast and a slow decay | Centre |
+| Anthropic | Nylon string over a small wooden body | Right of centre |
+| Google | Glass rod: two pairs of frequency-modulated sines | Left |
+| DeepSeek | Deep marimba bar over its resonator | Right |
+| Meta | Harp: harmonics that close like a filter | Centre |
 
-| Bars | Seconds | Music | Picture |
+At full force every instrument is equally loud (−20 LUFS over its first 400 ms before the mix), so no lab stands out by its instrument alone.
+
+### Timing
+
+The dates lead and the music follows. A note may move to the strongest beat within 30 ms of its beam, and otherwise lands on the finest subdivision nearby. A test holds every note between 45 ms before and 125 ms after its beam, the range in which viewers do not notice an offset ([ITU-R BT.1359](https://www.itu.int/rec/R-REC-BT.1359/en)).
+
+## Form
+
+| Seconds | Key and pulse | Harmony, with bars | Picture |
 | --- | --- | --- | --- |
-| 1–2 | 0–3.75 | The pad fades in under a closed filter (E♭ → F); the electric piano answers the title's three beats (G4, B♭4, D5); two soft heartbeat kicks and a noise swell in bar 2 | Beat-staged title |
-| 3–10 | 3.75–18.75 | A: four-on-the-floor kick, pumped sub, offbeat plucked bass and closed hats, sequence in eighths. From bar 7 the electric piano plays the theme an octave down, the sequence moves to sixteenths, and clap and shaker enter | Linear calendar travel |
-| 11–14 | 18.75–26.25 | Lift: the hats open, the pad and sequence filters open, a swell and a one-beat snare fill lead into the groove | Calendar, weak light sweep |
-| 15–22 | 26.25–41.25 | Groove: crash, sixteenth hats, clap with snare, sixteenth bass pickups; the launches lead | Calendar, kick light and section wave |
-| 23–25 | 41.25–46.875 | Build: E♭, E♭, F; a slow band-pass riser, eighth-note snares in bar 25 | Growing vignette and now-line glow |
-| 26 | 46.875–48.75 | Half a bar of sixteenth snares, then the breath: kick, hats and plucked bass stop; sub, pad and sequence hold; a swell | Last launches continue on their exact dates |
-| 27–30 | 48.75–56.25 | Reveal: crash, the groove returns at the same level, and the lead sings the four-bar theme for the first time | One wide reveal; marker relight; summary from 52.5 s |
-| 31 | 56.25–58.125 | Closing: drums and plucked bass stop; E♭ pad, fading eighth-note sequence, the lead's answer | Summary note |
-| 32 | 58.125–60 | Final B♭6/9: an electric-piano strum, the five lab chime notes rolled upward from their own pans, the lead's held B♭; last second tapered to zero | End card, then background-colour fade |
+| 0–4 | D minor | A held chord, stars, the first tick at 3 s | Two opening lines |
+| 4–16 | D minor, 1 a second | i (4) – VII (2) | 2023 |
+| 16–28 | F minor, 2 a second | i (2) – VI (2) – VII (2) | 2024 |
+| 28–40 | A♭ minor, 3 a second | i (2) – VI – III – iv – VII | 2025, high strings enter |
+| 40–51.7 | B minor, 5 a second | i – VI – III – VII – iv – VII, one bar each | 2026, wind rises over the last nine seconds |
+| 51.7–54 | | Everything stops at once; only the far end of the hall goes on | The ring comes to rest |
+| 54–59.5 | Each year's key | The piano repeats 1, 2, 3 and 5 notes, a second each | Days per model of each year |
+| 59.5–63.5 | | An open dominant; at 62 s one breath, the sound of a model without a score | Two closing lines |
+| 63.5–66 | | Air rushes past while a low tone sinks | Fall through the ring |
+| 66–72 | D major | The 6/9 chord; the clock and the stars start again as at the beginning | Title and credits |
 
-`timeline.mjs` supplies `cuePoints`, `scorePart`, `energy` and `kickTimes` to both synthesis and drawing. The summary scene's `outro` cue (52.5 s) differs from the music's `musicOutro` (56.25 s). The `finale` cue is 58.125 s. For travel T bars, A/lift/drop1 receive round(T/3), round(T/6), round(T/3), with at least two build bars where space permits. Short cuts omit the shortest sections instead of creating negative intervals. `--duration 3` is a compressed smoke test; music still uses 128 BPM.
+- **It only climbs.** Every year begins a minor third higher, so four years make an octave and the piece ends in the key it began in. The last chord of each year is the suspended dominant of the next key. At every chord change each voice of the pad, the strings and the bass glides up to the next chord tone; voices fade in at the bottom and out at the top of their range, as in Shepard's staircase, so the climb never ends. A test checks that no voice ever falls.
+- **The harmony quickens** with the pace: two chords in the first year, six in the fourth.
+- **One long crescendo** of 9 dB runs through the calendar, and nothing is suddenly louder than what came before. The pad opens from a 240 Hz low-pass to about 2.4 kHz. The clock keeps its level and slowly drowns in what it measures.
+- **The room draws in.** A hall of 6.5 seconds gives way to one of 2.6 seconds. The echo repeats at the interval of the pulse, so it shortens from year to year as well.
+- **Each year is announced** by its own chord, played backwards for 3.2 seconds into the first beat, which a very low drum marks.
 
-### Harmony and instruments
+The number of bars, the keys, the pulse and the chords come from the dataset. Another dataset gives another score.
 
-- One chord per bar in B♭ major: the calendar loops **B♭add9–E♭maj9–Gm11–F7sus4** (I–IV–vi–V), the build holds E♭ then F, the reveal loops again, and the film closes E♭ → B♭6/9. While launches can sound, chord voicings top out at MIDI 74 (D5) and exclude A, E, F♯, B and C♯, a semitone under the chimes.
-- Theme: four bars over B♭–E♭–Gm–F (D5 C5 B♭4 C5 / D5 E♭5 F5 G5 / B♭5 G5 F5 D5 / E♭5 D5 C5), an answer over E♭ and a held B♭ to close. Its first four bars are heard in A, an octave down, on the electric piano; the lead sings it only after the last launch.
-- Pad: three saws per note at ±9 cents, spread in stereo, gently pumped by the kick; its low-pass opens from 420 Hz to 3.2 kHz across the calendar and closes to 1.7 kHz at the end.
-- Sequence: a two-saw pluck walking the chord's four arp notes up and down, eighths at first and sixteenths from the middle of A; its filter opens through the build.
-- Electric piano: two-operator FM with a short tine and a 4.6 Hz tremolo.
-- Lead: one gliding voice (two saws ±5 cents and a sine an octave down) with a 30 ms glide and delayed vibrato.
-- Bass: a pumped mono sine sub on B♭1, E♭2, G1 and F2 (49–87 Hz), and a plucked saw bass an octave up on the offbeat eighths, with sixteenth pickups in the full sections. Kick and sub do not duck for launches.
-- Drums: a round, lightly saturated kick; offbeat closed hats in A and open hats from the lift; sixteenth hats and shaker once the groove is full; a three-tap clap on beats 2 and 4 with a snare layer in the full sections; one-beat fills; crashes at the calendar, the groove and the reveal.
-- Space: a damped dotted-eighth ping-pong delay and an eight-line feedback-delay reverb (2.2 s), both high-passed so the low end stays mono.
+## Loudness and files
 
-## Launch cues and mix
+The master is set to −15 LUFS (EBU R 128) with true peaks held under −1.5 dBTP by a limiter with 5 ms of look-ahead. It is encoded once as 48 kHz stereo AAC at 256 kb/s, with Apple's encoder where it exists and FFmpeg's own elsewhere, and copied unchanged into both films. In the published files, `frontier verify` measured the following on 2026-12-23. FFmpeg's own meter agrees, apart from a loudness range of 11.3 LU.
 
-One unquantized sound cue per model is retained: a whistle begins 0.36 logical seconds before the burst; the crack, body, lab chime and crackle burst exactly on it. Each announcement's first model bursts on its date and the rest follow at sixteenth-note intervals. Five lab identities keep fixed pans and B♭-major-pentatonic chimes:
-
-| Lab | Pan | Chime |
-| --- | ---: | --- |
-| OpenAI | −0.50 | D6 |
-| DeepSeek | −0.25 | C6 |
-| Google | 0.00 | G5 |
-| Meta | +0.25 | F6 |
-| Anthropic | +0.50 | B♭5 |
-
-Launches within 0.35 s share gain by `1/sqrt(n)`; crowded crackles become shorter and softer. Ducking uses an 8 ms look-ahead, an 80 ms hold and a 110 ms release. At full duck the texture (pad, sequence, keys, lead, delay and reverb) steps down about 10 dB, percussion about 8 dB, the plucked bass about 2.5 dB and swells about 4.5 dB. Kick and sub stay steady. The duck follows exact burst times, including the last launches in the breath.
-
-`synthesize(..., { stems: true })` exposes stereo BGM and SFX before saturation/limiting, with their shared ending envelope and output gain. Soft saturation has its knee 13 dB above mix RMS; a 2 ms look-ahead / 80 ms release limiter has a ceiling 12 dB above RMS. These are synthesis stages. [audio-master.mjs](../scripts/audio-master.mjs) retains two-pass **linear** gain normalization to **−14 LUFS**, with a **−1.0 dBTP ceiling**, followed by 48 kHz stereo AAC at 192 kb/s. AAC is copied unchanged into each MP4.
-
-The renderer maps its last frame to the logical ending. Launch cues use the identical `1799/1800` scale in the default film; musical section cues within 60 ms of a beat snap to the grid. The audio diagnostics default to that published render clock; `--logical-clock` measures unscaled logical seconds. This snap affects only music, never launches.
-
-## Measurements
-
-The final 30 fps render clock gives the following figures. Complete band/event/bar data are reproducible in `output/qa/audio-metrics.json` and `audio-report.md`; [the review](reviews/2026-10-20-long-exposure.md) records the final MP4 measurements.
-
-| Measurement | Result |
-| --- | ---: |
-| AAC / final MP4 integrated loudness | −14.05 LUFS |
-| True Peak | −3.45 dBTP |
-| FFmpeg loudnorm LRA | 3.9 LU |
-| Whole-track SFX/BGM, broadband | −13.59 dB |
-| 80 ms event median SFX/BGM, broadband | −7.02 dB |
-| 80 ms event median / p10 / minimum, 500–10 kHz | +10.21 / +7.03 / +2.31 dB |
-| Models with SFX ≥ BGM in 500–10 kHz | 116/116 (100%) |
-| Loudest eventful SFX bar above median | +1.37 dB |
-
-The arc, from BGM bar RMS (`sectionDynamics` in [analyze-audio.mjs](../scripts/analyze-audio.mjs); the same limits, `ARC`, run in the tests at 8 kHz):
-
-| Check | Result | Limit |
-| --- | ---: | ---: |
-| Largest rise from one bar to the next, from bar 3 on | +1.51 dB | ≤ 2 |
-| Quietest groove bar above the loudest of the first four calendar bars | +2.05 dB | ≥ 1.5 |
-| Loudest reveal bar above the loudest groove bar | −0.41 dB | ≤ 0.5 |
-| Step from the last build bar into the reveal | +0.85 dB | ≤ 1.5 |
-| Breath below the quietest reveal bar | 1.85 dB | ≥ 1 |
-| Smallest fall from one closing bar to the next (bars 30–32) | 2.15 dB | ≥ 1 |
-
-| BGM band | RMS, dBFS | Share of whole BGM | L/R correlation |
+| File | Integrated | True peak | Loudness range |
 | --- | ---: | ---: | ---: |
-| 20–120 Hz | −17.15 | −1.72 dB | 1.000 |
-| 120–500 Hz | −22.23 | −6.80 dB | 0.832 |
-| 500–2000 Hz | −25.34 | −9.92 dB | 0.769 |
-| 2–10 kHz | −34.59 | −19.17 dB | 0.866 |
+| `soundtrack.m4a` and the sound of both films | −15.0 LUFS | −1.4 dBTP | 12.1 LU |
 
-007 is darker than 006 (2–10 kHz share −19.2 dB against −13.1 dB): it has no supersaw stack, and the pad and sequence filters top out at 3.2–3.3 kHz so the chime band stays clear. The spectrograms show the filter opening across the calendar, the theme's harmonics after the last launch and the closing bars thinning out. These spectral observations do not establish how the score sounds on speakers.
-
-## Reproduce the checks
+## Reproduce and check
 
 ```bash
-node scripts/analyze-audio.mjs --fast  # stems, band/event/bar RMS, loudness profiles, acceptance assertions
-node scripts/analyze-audio.mjs         # also AAC master, loudness curves and spectrograms
-npm test
-npm run verify:media -- --out preview
-npm run verify:media -- --out preview --format portrait
-npm run qa:visual
+cargo run --release -- score --out output/score.wav   # the score alone
+cargo run --release -- verify                         # loudness and true peak of everything in preview/
+cargo test score                                      # composition, timing, climbing voices, balance, loudness, the sudden stop
 ```
 
-The default full audio analysis needs only this checkout and FFmpeg. `--compare` additionally enables the optional historical sketch comparison, requiring four ignored local M4As in `output/bgm-sketches/` and Git revision `0bfea69`; it is not needed for current-score validation.
-
-Band RMS uses fourth-order Butterworth edges; the 80 ms windows count every event once, including overlaps. LUFS uses a JavaScript BS.1770 meter for profiles and FFmpeg `loudnorm`/`ebur128` for the encoded master. LRA can differ between meters because their gating differs. Energy ratios describe level, not psychoacoustic masking. Spectrograms use FFmpeg `showspectrumpic`, log 20 Hz–16 kHz, 90 dB range.
-
-Tests cover the 32-bar clock and exact cues; the kick pattern; shared sound/light energy; section order; the arc above; the final chord and silent endpoint; deterministic unclipped PCM; launch identity/timing/crowd sharing; harmonic spacing and the theme's key; and real-data cue balance (SFX/BGM over the calendar, where every launch is). Visual tests retain nameplate, text-bound/collision, palette/contrast and camera-motion checks.
+The tests compare the composition for a small fixed dataset note by note, and the finished sound octave by octave, on both sides and in every part of the piece, to a tenth of a decibel. They require identical samples however many threads share the work, hold the loudness within 0.1 LU of its target, and check that the music falls by more than 12 dB at the stop and ends in silence.
 
 ## History
 
-**Supernova / 006** was the previous 60-second score: 128 BPM progressive house in G minor (Gm–E♭–B♭–Fsus2) with seven-voice supersaw chords, a rolling bass, a two-octave hook saved for the final drop and a closing G minor hit. Its published masters measured −14.15 LUFS / −1.70 dBTP / 6.8 LU LRA, with the event presence median at +14.42 dB. Its final drop stood about 10 LU above the calendar, which the project owner found too abrupt; that is why 007 replaced it.
+**Long Exposure / 007** belonged to the 60-second fireworks film: 128 BPM melodic house in B♭ major with one level from the groove to the reveal, and a whistle, crack and chime for every launch. Its published masters measured −14.05 LUFS / −3.45 dBTP / 3.9 LU LRA ([review](reviews/2026-10-20-long-exposure.md)). 008 replaced it together with the picture: the new film turns at one month per second, which asked for a score that counts instead of one that grooves.
 
-**Deep Field / 005** was the 30-second, 16-bar score before it: Undertow's sustained pumping mono bass with Low Orbit's sparse dub chords, a short pentatonic hook at the cutoff and a 3.2-second fade. Its published 900-frame masters measured −15.99 LUFS / −6.89 dBTP / 3.5 LU LRA.
+**Supernova / 006** was the 60-second score before it: 128 BPM progressive house in G minor with supersaw chords and a two-octave hook saved for the final drop. Its published masters measured −14.15 LUFS / −1.70 dBTP / 6.8 LU LRA. Its final drop stood about 10 LU above the calendar, which the project owner found too abrupt; that is why 007 replaced it.
 
-Before 005: **Afterburn / 004**, **Liftoff / 003**, **Ignition / 002**, **Afterglow / 001**. The original synthesis and MIT distribution continue in 007.
+**Deep Field / 005** was a 30-second, 16-bar score: a pumping mono bass with sparse dub chords, a short pentatonic hook at the cutoff and a 3.2-second fade. Its published masters measured −15.99 LUFS / −6.89 dBTP / 3.5 LU LRA.
+
+Before 005: **Afterburn / 004**, **Liftoff / 003**, **Ignition / 002**, **Afterglow / 001**. The synthesizer of 001–007 was written in JavaScript and remains in the Git history up to `aa80d37`.

@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.500
+Five labs. Four years. 131 frontier models.
+
+00:00:02.500 --> 00:00:05.800
+One second is one month.
+
+00:00:05.018 --> 00:00:05.938
+February 2023: LLaMA (ECI 101)
+
+00:00:05.938 --> 00:00:06.957
+March 2023: GPT-4 (ECI 123), Claude (no ECI), Claude Instant (no ECI)
+
+00:00:07.943 --> 00:00:08.961
+May 2023: PaLM 2 (no ECI)
+
+00:00:09.947 --> 00:00:10.965
+July 2023: Claude 2 (ECI 118), Llama 2 (ECI 105)
+
+00:00:10.965 --> 00:00:11.984
+August 2023: Claude Instant 1.2 (ECI 114)
+
+00:00:13.988 --> 00:00:14.973
+November 2023: GPT-4 Turbo (ECI 125), Claude 2.1 (ECI 117), DeepSeek LLM (no ECI)
+
+00:00:14.973 --> 00:00:15.992
+December 2023: Gemini 1.0 Pro (ECI 115)
+
+00:00:17.010 --> 00:00:17.963
+February 2024: Gemini Ultra 1.0 (no ECI), Gemini 1.5 Pro (no ECI)
+
+00:00:17.963 --> 00:00:18.982
+March 2024: Claude 3 Opus (ECI 126), Claude 3 Sonnet (ECI 120), Claude 3 Haiku (ECI 118)
+
+00:00:18.982 --> 00:00:19.967
+April 2024: Llama 3 (ECI 122)
+
+00:00:19.967 --> 00:00:20.986
+May 2024: DeepSeek V2 (ECI 121), GPT-4o (ECI 129), Gemini 1.5 Flash (ECI 121), DeepSeek V2-Lite (no ECI)
+
+00:00:20.986 --> 00:00:21.971
+June 2024: Claude 3.5 Sonnet (ECI 130)
+
+00:00:21.971 --> 00:00:22.990
+July 2024: GPT-4o mini (ECI 123), Llama 3.1 (ECI 128)
+
+00:00:24.008 --> 00:00:24.994
+September 2024: DeepSeek V2.5 (no ECI), o1-preview (ECI 133), o1-mini (ECI 135), Llama 3.2 (ECI 123)
+
+00:00:24.994 --> 00:00:26.012
+October 2024: Claude 3.5 Sonnet v2 (ECI 133)
+
+00:00:26.012 --> 00:00:26.998
+November 2024: Claude 3.5 Haiku (ECI 125), DeepSeek R1-Lite-Preview (no ECI)
+
+00:00:26.998 --> 00:00:28.016
+December 2024: o1 (ECI 141), Llama 3.3 (ECI 127), Gemini 2.0 Flash (no ECI), DeepSeek V3 (ECI 132)
+
+00:00:28.016 --> 00:00:29.035
+January 2025: DeepSeek R1 (ECI 139), o3-mini (ECI 140)
+
+00:00:29.035 --> 00:00:29.955
+February 2025: Gemini 2.0 Pro (ECI 135), Gemini 2.0 Flash-Lite (no ECI), Claude 3.7 Sonnet (ECI 141), GPT-4.5 (ECI 137)
+
+00:00:29.955 --> 00:00:30.973
+March 2025: DeepSeek V3-0324 (ECI 135), Gemini 2.5 Pro (ECI 144)
+
+00:00:30.973 --> 00:00:31.959
+April 2025: Llama 4 Maverick (ECI 132), Llama 4 Scout (ECI 128), GPT-4.1 (ECI 136), GPT-4.1 mini (ECI 135), GPT-4.1 nano (ECI 127), o3 (ECI 147), o4-mini (ECI 145), Gemini 2.5 Flash (ECI 141)
+
+00:00:31.959 --> 00:00:32.977
+May 2025: Claude Opus 4 (ECI 143), Claude Sonnet 4 (ECI 142), DeepSeek R1-0528 (ECI 141)
+
+00:00:32.977 --> 00:00:33.963
+June 2025: Gemini 2.5 Flash-Lite (ECI 133)
+
+00:00:34.982 --> 00:00:36.000
+August 2025: Claude Opus 4.1 (ECI 144), GPT-5 (ECI 150), GPT-5 mini (ECI 146), GPT-5 nano (ECI 139), DeepSeek V3.1 (ECI 141)
+
+00:00:36.000 --> 00:00:36.986
+September 2025: Claude Sonnet 4.5 (ECI 147), DeepSeek V3.2-Exp (ECI 144)
+
+00:00:36.986 --> 00:00:38.004
+October 2025: Claude Haiku 4.5 (ECI 142)
+
+00:00:38.004 --> 00:00:38.990
+November 2025: GPT-5.1 (ECI 151), GPT-5.1 Instant (no ECI), Gemini 3 Pro (ECI 153), Claude Opus 4.5 (ECI 151)
+
+00:00:38.990 --> 00:00:40.008
+December 2025: DeepSeek V3.2 (ECI 146), GPT-5.2 (ECI 154), GPT-5.2 Instant (no ECI), Gemini 3 Flash (ECI 152)
+
+00:00:41.027 --> 00:00:41.947
+February 2026: Claude Opus 4.6 (ECI 156), Claude Sonnet 4.6 (ECI 152), Gemini 3.1 Pro (ECI 156)
+
+00:00:41.947 --> 00:00:42.965
+March 2026: GPT-5.3 Instant (no ECI), Gemini 3.1 Flash-Lite (ECI 144), GPT-5.4 (ECI 158), GPT-5.4 mini (ECI 149), GPT-5.4 nano (ECI 147)
+
+00:00:42.965 --> 00:00:43.951
+April 2026: Muse Spark (ECI 152), Claude Opus 4.7 (ECI 157), GPT-5.5 (ECI 160), DeepSeek V4 Pro (ECI 150), DeepSeek V4 Flash (ECI 147)
+
+00:00:43.951 --> 00:00:44.969
+May 2026: GPT-5.5 Instant (no ECI), Gemini 3.5 Flash (ECI 155), Claude Opus 4.8 (ECI 160)
+
+00:00:44.969 --> 00:00:45.955
+June 2026: Claude Fable 5 (ECI 164), Claude Sonnet 5 (ECI 157)
+
+00:00:45.955 --> 00:00:46.973
+July 2026: GPT-5.6 Sol (ECI 163), GPT-5.6 Terra (ECI 161), GPT-5.6 Luna (ECI 157), Muse Spark 1.1 (ECI 155), Gemini 3.6 Flash (ECI 155), Gemini 3.5 Flash-Lite (ECI 146), Claude Opus 5 (ECI 164)
+
+00:00:46.973 --> 00:00:47.992
+August 2026: Muse Spark 1.2 (ECI 155), Muse Glimmer (no ECI), Gemini 3.7 Flash (ECI 158), DeepSeek V4 Pro-0813 (ECI 156)
+
+00:00:47.992 --> 00:00:48.977
+September 2026: Claude Fable 5.1 (ECI 166), Gemini 3.8 Flash (ECI 158), Muse Spark 1.3 (ECI 158), GPT-6 Astra (ECI 169), DeepSeek V4.1 Flash (ECI 157), GPT-6 Sol (ECI 164), GPT-6 Luna (ECI 157), Claude Opus 5.5 (ECI 168), Claude Sonnet 5.5 (ECI 166), GPT-6.1 Sol (ECI 168)
+
+00:00:48.977 --> 00:00:49.996
+October 2026: Claude Haiku 5.5 (ECI 160), Muse Wonder (ECI 162), Muse Wonder Full (no ECI), Gemini 4 Argon (ECI 166), DeepSeek V4.1 Flash-1017 (ECI 159), GPT-6.1 Terra (ECI 168)
+
+00:00:49.996 --> 00:00:50.982
+November 2026: Claude Fable 5.2 (ECI 172), Muse Ember (ECI 158), Gemini 4 Carbon (ECI 170), Gemini 4 Hydrogen (ECI 166), GPT-6.2 Astra (ECI 171), GPT-6.2 Sol (ECI 169), Gemini 4 Neon (ECI 171)
+
+00:00:50.982 --> 00:00:51.737
+December 2026: Muse Ember 1.1 (ECI 160), GPT-6.3 Astra (ECI 175), DeepSeek V4.1 Flash-1214 (no ECI), Gemini Helium (no ECI), Muse Glimmer 1.5 (ECI 156), Claude Opus 5.6 (no ECI), Claude Sonnet 5.6 (no ECI)
+
+00:00:54.000 --> 00:00:59.300
+Days per model. 2023: 30, 2024: 15, 2025: 10, 2026: 6
+
+00:00:59.500 --> 00:01:01.950
+At this pace, the next one is 6 days away.
+
+00:01:02.000 --> 00:01:05.950
+It may already be here.
+
+00:01:06.500 --> 00:01:12.000
+EVENT HORIZON. 131 frontier AI models, 2023–2026. Dates: official announcements. Beam height: Epoch Capabilities Index (ECI), Epoch AI, CC BY 4.0.

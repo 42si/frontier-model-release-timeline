@@ -5,35 +5,49 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  CARGO_TERM_COLOR: always
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run validate
-      - run: npm test
-      - run: npm run build
-      - name: Install FFmpeg for Linux smoke render
+      - name: Install FFmpeg on Linux
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Encode and decode both layouts
+      - name: Install FFmpeg on macOS
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Check the oldest supported Rust version
         if: runner.os == 'Linux'
-        run: |
-          npm run render -- --width 640 --fps 10 --duration 3 --no-gif
-          npm run verify:media
-          npm run render -- --format portrait --width 360 --fps 10 --duration 3 --no-gif
-          npm run verify:media -- --format portrait
+        run: rustup toolchain install 1.90 --profile minimal && cargo +1.90 check --locked
+      - name: Check the dataset and the numbers in the documents
+        run: ./target/release/frontier check && ./target/release/frontier docs --check
+      - name: Compare the published films, texts and score with the current code
+        run: ./target/release/frontier verify
+      - name: Render and verify a draft of everything
+        if: runner.os == 'Linux'
+        run: ./target/release/frontier build --draft --out output/draft && ./target/release/frontier verify --draft --out output/draft
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: runner.os == 'Linux'
         with:
-          name: render-smoke-preview
-          path: dist/
+          name: draft
+          path: output/draft/
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: changed-stills-${{ runner.os }}
+          path: target/*.png
+          if-no-files-found: ignore
           retention-days: 7
