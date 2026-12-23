@@ -2,10 +2,12 @@
 //! over pitch lets voices in at the bottom and out at the top, so the climb never ends: Shepard's staircase,
 //! played by chords.
 
+use std::ops::Range;
+
 use rayon::prelude::*;
 
 use super::instruments::{Filter, hz};
-use super::{Chord, RATE};
+use super::{Chord, RATE, Stereo};
 use crate::ease::smooth;
 
 /// Pitch and loudness move slowly; they are worked out once per block.
@@ -57,61 +59,72 @@ fn climb(chords: &[Chord], tones: usize) -> Vec<Vec<f64>> {
     voices
 }
 
+/// Adds up the parts of all seats, in parallel but always in the same order, so that every run rounds alike.
+fn together(seats: Range<usize>, part: &(impl Fn(usize) -> Option<Stereo> + Sync)) -> Option<Stereo> {
+    if seats.len() == 1 {
+        return part(seats.start);
+    }
+    let middle = seats.start + seats.len() / 2;
+    match rayon::join(|| together(seats.start..middle, part), || together(middle..seats.end, part)) {
+        (Some(mut sum), Some(more)) => {
+            for (into, from) in sum.iter_mut().zip(&more) {
+                into.iter_mut().zip(from).for_each(|(x, y)| *x += y);
+            }
+            Some(sum)
+        }
+        (left, right) => left.or(right),
+    }
+}
+
 impl Choir {
     /// Sings from 0 to `seconds`. `cutoff` is the brightness over time, in hertz.
-    pub fn sing(&self, chords: &[Chord], seconds: f64, cutoff: impl Fn(f64) -> f64 + Sync) -> [Vec<f32>; 2] {
+    pub fn sing(&self, chords: &[Chord], seconds: f64, cutoff: impl Fn(f64) -> f64 + Sync) -> Stereo {
         let blocks = (seconds * RATE as f64) as usize / BLOCK;
         let block_time = |b: usize| (b * BLOCK) as f64 / RATE as f64;
         let voices: Vec<Vec<f64>> = climb(chords, self.tones)
             .into_iter()
             .flat_map(|voice| (-6..=9).map(move |octave| voice.iter().map(|p| p + 12.0 * f64::from(octave)).collect()))
             .collect();
-        let mut out = voices
-            .par_iter()
-            .enumerate()
-            .filter(|(_, voice)| voice.iter().any(|p| (p - self.centre).abs() < self.reach))
-            .map(|(seat, voice)| {
-                let mut sides = [vec![0.0f32; blocks * BLOCK], vec![0.0f32; blocks * BLOCK]];
-                let strings = [(-1.0, 0.0), (0.0, 0.5), (1.0, 1.0)].map(|(cents, place)| {
-                    let place: f64 = 0.5 + self.width * (place - 0.5) * if seat % 2 == 0 { 1.0 } else { -1.0 };
-                    let angle = place * std::f64::consts::FRAC_PI_2;
-                    ((cents * self.detune / 1200.0).exp2(), angle.cos(), angle.sin())
-                });
-                let mut phases = [0.13, 0.47, 0.81].map(|p: f64| (p + 0.382 * seat as f64).fract());
-                let (mut chord, mut was) = (0, 0.0);
-                for b in 0..blocks {
-                    let t = block_time(b);
-                    while chord + 1 < chords.len() && t >= chords[chord + 1].from - 0.3 {
-                        chord += 1;
-                    }
-                    let glide = if chord == 0 { 1.0 } else { smooth(chords[chord].from - 0.3, chords[chord].from + 0.35, t) };
-                    let pitch = voice[chord.saturating_sub(1)] + (voice[chord] - voice[chord.saturating_sub(1)]) * glide;
-                    let u = ((pitch - self.centre) / self.reach).clamp(-1.0, 1.0);
-                    let sway = 0.86 + 0.14 * (0.61 * t + 2.4 * seat as f64).sin();
-                    let gain = (std::f64::consts::FRAC_PI_2 * u).cos().powi(2) * sway;
-                    if gain > 0.0 || was > 0.0 {
-                        let step = hz(pitch) / RATE as f64;
-                        for i in 0..BLOCK {
-                            let level = was + (gain - was) * i as f64 / BLOCK as f64;
-                            for (phase, (ratio, left, right)) in phases.iter_mut().zip(&strings) {
-                                let s = level * saw(*phase, step * ratio);
-                                sides[0][b * BLOCK + i] += (s * left) as f32;
-                                sides[1][b * BLOCK + i] += (s * right) as f32;
-                                *phase = (*phase + step * ratio).fract();
-                            }
+        let part = |seat: usize| {
+            let voice = &voices[seat];
+            if voice.iter().all(|p| (p - self.centre).abs() >= self.reach) {
+                return None;
+            }
+            let mut sides = [vec![0.0f32; blocks * BLOCK], vec![0.0f32; blocks * BLOCK]];
+            let strings = [(-1.0, 0.0), (0.0, 0.5), (1.0, 1.0)].map(|(cents, place)| {
+                let place: f64 = 0.5 + self.width * (place - 0.5) * if seat.is_multiple_of(2) { 1.0 } else { -1.0 };
+                let angle = place * std::f64::consts::FRAC_PI_2;
+                ((cents * self.detune / 1200.0).exp2(), angle.cos(), angle.sin())
+            });
+            let mut phases = [0.13, 0.47, 0.81].map(|p: f64| (p + 0.382 * seat as f64).fract());
+            let (mut chord, mut was) = (0, 0.0);
+            for b in 0..blocks {
+                let t = block_time(b);
+                while chord + 1 < chords.len() && t >= chords[chord + 1].from - 0.3 {
+                    chord += 1;
+                }
+                let glide = if chord == 0 { 1.0 } else { smooth(chords[chord].from - 0.3, chords[chord].from + 0.35, t) };
+                let pitch = voice[chord.saturating_sub(1)] + (voice[chord] - voice[chord.saturating_sub(1)]) * glide;
+                let u = ((pitch - self.centre) / self.reach).clamp(-1.0, 1.0);
+                let sway = 0.86 + 0.14 * (0.61 * t + 2.4 * seat as f64).sin();
+                let gain = (std::f64::consts::FRAC_PI_2 * u).cos().powi(2) * sway;
+                if gain > 0.0 || was > 0.0 {
+                    let step = hz(pitch) / RATE as f64;
+                    for i in 0..BLOCK {
+                        let level = was + (gain - was) * i as f64 / BLOCK as f64;
+                        for (phase, (ratio, left, right)) in phases.iter_mut().zip(&strings) {
+                            let s = level * saw(*phase, step * ratio);
+                            sides[0][b * BLOCK + i] += (s * left) as f32;
+                            sides[1][b * BLOCK + i] += (s * right) as f32;
+                            *phase = (*phase + step * ratio).fract();
                         }
                     }
-                    was = gain;
                 }
-                sides
-            })
-            .reduce_with(|mut a, b| {
-                for (into, from) in a.iter_mut().zip(&b) {
-                    into.iter_mut().zip(from).for_each(|(x, y)| *x += y);
-                }
-                a
-            })
-            .expect("some voice is in reach");
+                was = gain;
+            }
+            Some(sides)
+        };
+        let mut out = together(0..voices.len(), &part).expect("some voice is in reach");
         out.par_iter_mut().for_each(|side| {
             let mut poles = [Filter::default(), Filter::default()];
             for (b, block) in side.chunks_mut(BLOCK).enumerate() {

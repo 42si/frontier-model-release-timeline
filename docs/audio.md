@@ -73,7 +73,7 @@ cargo run --release -- verify                         # loudness and true peak o
 cargo test score                                      # composition, timing, climbing voices, loudness, the sudden stop
 ```
 
-The tests compare the composition for a small fixed dataset note by note, require two runs to give identical samples, hold the loudness within 0.1 LU of its target, and check that the music falls by more than 12 dB at the stop and ends in silence.
+The tests compare the composition for a small fixed dataset note by note, require identical samples however many threads share the work, hold the loudness within 0.1 LU of its target, and check that the music falls by more than 12 dB at the stop and ends in silence.
 
 ## History
 

@@ -405,7 +405,9 @@ mod tests {
         let data = fixture();
         let timeline = Timeline::new(&data);
         let track = soundtrack(&data, &timeline).unwrap();
-        assert!(track == soundtrack(&data, &timeline).unwrap(), "two runs differ");
+        // Whoever does the work, the sound is the same to the last bit.
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(2).build().unwrap();
+        assert!(track == pool.install(|| soundtrack(&data, &timeline)).unwrap(), "two runs differ");
 
         let at = |seconds: f64| (seconds * RATE as f64).round() as usize;
         assert_eq!(track.each_ref().map(Vec::len), [at(timeline.duration); 2]);
